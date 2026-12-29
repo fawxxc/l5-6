@@ -1,3 +1,42 @@
+# Veterinary Clinic — Backend
+
+Навчальний REST API інформаційної системи ветеринарної клініки. Мета — автоматизувати роботу з клієнтами, тваринами, прийомами та медикаментами.
+
+**Стек:** Node.js · TypeScript · Express · TypeORM · PostgreSQL · Docker
+
+## Що є в коді
+
+- Моделі власників, тварин, працівників, прийомів, платежів і вакцинацій.
+- CRUD власників та маршрути для тварин, прийомів, щеплень і медикаментів.
+- Облікові записи, рольові перевірки в окремих маршрутах, валідація та обробка HTTP-помилок.
+- Робота з реляційними даними через TypeORM.
+
+## Архітектура
+
+```text
+React frontend → Express REST API → TypeORM → PostgreSQL
+```
+
+| Частина | Репозиторій |
+|---|---|
+| Backend | [l5-6](https://github.com/fawxxc/l5-6) |
+| Frontend | [l8-9](https://github.com/fawxxc/l8-9) |
+
+## Локальний запуск
+
+Потрібні Node.js, PostgreSQL або Docker, залежності npm та власна конфігурація середовища. У package.json є команди `npm run dev`, `npm run build`, `npm test` і Docker-скрипти.
+
+Не використовуйте секрети з репозиторію; налаштуйте власні локальні параметри. Проєкт навчальний. Наскрізний запуск фронтенду та бекенду потребує перевірки.
+
+## Докази реалізації
+
+[Маршрути прийомів](src/routes/appointment.routes.ts) · [Маршрути власників](src/routes/owner.routes.ts) · [Сутності TypeORM](src/entities) · [Postman](postman)
+
+Нижче збережено звіт лабораторних робіт №5–6 із прикладами та скриншотами окремих етапів.
+
+<details>
+<summary>Детальний навчальний звіт та матеріали</summary>
+
 # Лабораторна робота №5: Розширення бекенд-додатку та реалізація REST API
 
 Цей репозиторій містить бекенд-частину для системи управління Ветеринарною клінікою. Проект реалізовано на стеку: **Node.js + Express + TypeORM + PostgreSQL**.
@@ -158,3 +197,8 @@ export class OwnerResponseDto {
 Успішне отримання даних (`200 OK`). Відповідь сервера відформатована згідно з `OwnerResponseDto`: у JSON-об'єкті відсутні зайві системні поля (такі як `created_at`, `updated_at`), структура даних є чистою та безпечною.
 
 <img width="726" height="479" alt="Opera Снимок_2025-11-22_122637_fawxxc-151247 postman co" src="https://github.com/user-attachments/assets/ae3e6bf8-9b41-4344-b99e-f1a809194c6c" />
+
+</details>
+
+---
+[Усі проєкти / Developer Portfolio](https://github.com/fawxxc/l5-6/blob/main/PORTFOLIO.md)
